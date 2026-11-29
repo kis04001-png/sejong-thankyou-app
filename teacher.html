@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>선생님용 - 감사 편지 모아보기</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><p class="eyebrow">교사용 관리 화면</p><h1>감사 편지<br><span>모아보기</span></h1><p class="intro">선생님 계정으로 로그인하면 학생들의 편지와 답장을 확인할 수 있어요.</p></header>
+    <section class="panel">
+      <div id="loginBox">
+        <label class="field-label" for="teacherEmail">선생님 이메일</label>
+        <input id="teacherEmail" type="email" placeholder="선생님 이메일 주소">
+        <button id="loginBtn" class="primary" type="button" style="margin-top:14px">로그인 링크 받기</button>
+      </div>
+      <p id="teacherStatus" class="status" role="status"></p>
+      <button id="logoutBtn" class="secondary hidden" type="button">로그아웃</button>
+    </section>
+    <section id="letters" class="hidden" style="margin-top:18px"></section>
+    <footer>학생 편지 사진은 학급 활동 확인 목적으로만 안전하게 관리해 주세요.</footer>
+  </main>
+  <script src="teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>세종대왕님께 감사 편지</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="seal">훈민정음</div>
+      <p class="eyebrow">우리의 고마운 마음을 전해요</p>
+      <h1>세종대왕님께<br><span>감사 편지</span></h1>
+      <p class="intro">정성껏 쓴 편지를 사진으로 찍어 보내면<br>세종대왕님이 읽고 답장을 보내 주십니다.</p>
+    </header>
+
+    <section class="panel" id="writePanel">
+      <label class="field-label" for="studentName">이름 또는 번호</label>
+      <input id="studentName" type="text" maxlength="30" placeholder="예: 민준 또는 2번" autocomplete="off">
+
+      <div class="upload-heading">
+        <div>
+          <h2>편지 사진 올리기</h2>
+          <p>편지 전체가 잘 보이도록 찍어 주세요.</p>
+        </div>
+        <span class="camera-icon" aria-hidden="true">📷</span>
+      </div>
+
+      <label class="upload-box" for="letterPhoto">
+        <span class="upload-symbol">＋</span>
+        <strong>사진 찍기 또는 사진 선택</strong>
+        <small>글씨가 선명하고 빛 반사가 없는 사진이 좋아요.</small>
+      </label>
+      <input id="letterPhoto" class="visually-hidden" type="file" accept="image/*" capture="environment">
+      <div id="previewWrap" class="preview-wrap hidden">
+        <img id="preview" alt="올릴 편지 미리보기">
+        <button id="removePhoto" class="text-button" type="button">사진 다시 선택</button>
+      </div>
+
+      <label class="consent">
+        <input id="consent" type="checkbox">
+        <span>편지 사진을 답장 만들기와 학급 활동 확인에 사용하는 것에 동의합니다.</span>
+      </label>
+
+      <button id="sendBtn" class="primary" type="button" disabled>세종대왕님께 편지 보내기</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="replyPanel" class="reply-panel hidden" aria-live="polite">
+      <div class="reply-heading">
+        <span class="reply-stamp">御</span>
+        <div><p class="eyebrow">세종대왕님의 답장</p><h2 id="replyTitle">고마운 편지를 잘 읽었소</h2></div>
+      </div>
+      <div class="reply-paper"><p id="replyText"></p></div>
+      <p class="small-note">답장을 선생님과 함께 읽어 보세요.</p>
+      <button id="writeAgain" class="secondary" type="button">처음 화면으로</button>
+    </section>
+
+    <footer>우리의 고마운 마음과 생각을 소중히 기록해요.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
